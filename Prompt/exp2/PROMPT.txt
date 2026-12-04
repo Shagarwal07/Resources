@@ -1,0 +1,24 @@
+Act as a product designer and Bootstrap 5 specialist. Build a standalone
+Next.js App Router service (port 3002) for a fictional B2B analytics startup
+called "Nebula" using Bootstrap 5.3 CSS + JS and scoped custom CSS3.
+
+STRUCTURE (in this exact order)
+1. Sticky dark navbar — brand ("Nebula"), links to Features / Pricing /
+   Testimonials, primary amber "Start free" button, collapses below lg.
+2. Hero — deep emerald-obsidian to teal gradient (#071e22 -> #0d3b42 ->
+   #146c78), headline, sub-headline, two CTAs, and a mock dashboard visual
+   built from simple divs (no external images).
+3. Stats strip — four headline metrics.
+4. Features — six cards in a 3/2/1 responsive grid (col-12 col-md-6
+   col-lg-4), each with an emoji icon, title, and two-line description.
+5. Pricing — three tiers, middle tier highlighted with a "Popular" badge.
+6. Testimonials — Bootstrap carousel with three customer quotes.
+7. Final CTA band and a four-column footer.
+
+RULES
+- Use Bootstrap 5 classes for layout and components; scope all custom CSS
+  under a `.exp2` wrapper in `app/exp2.css` (do not mix Tailwind here).
+- Load `bootstrap/dist/js/bootstrap.bundle.min.js` dynamically on the client
+  inside `useEffect` so it never executes during SSR.
+- Accessible: aria-labels on the navbar toggler and carousel controls.
+- Standalone project with its own `package.json` and realistic copy.

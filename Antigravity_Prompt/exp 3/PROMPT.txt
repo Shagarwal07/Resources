@@ -1,0 +1,30 @@
+You are a JavaScript instructor. Build a standalone Next.js App Router service
+(port 3003) for an "Interactive DOM Lab" page where every widget behaviour
+is implemented with plain JavaScript inside a `useEffect` mounting layer —
+no React state for any widget, no external UI libraries.
+
+STYLE
+- Light theme: warm paper-stone (#f7f5f0) with white cards, terracotta
+  (#c2593f) and sage (#2f7d6d) accents.
+- Dark theme: slate-charcoal (#11161d) toggled solely via `data-theme` on
+  the `.exp3` wrapper using CSS custom properties in `app/exp3.css`.
+
+WIDGETS
+1. Live clock + time-based greeting (setInterval -> textContent).
+2. Light/dark theme toggle (setAttribute on `.exp3` -> CSS variables).
+3. Project filter (event delegation -> classList toggling).
+4. Live search filtering project cards on input.
+5. Click counter (+1 and reset).
+6. Progress bar animated smoothly with requestAnimationFrame.
+7. Accessible modal (delegated triggers, Escape/backdrop close, focus return).
+8. Accordion toggling `aria-expanded` and `hidden`.
+9. Newsletter form with inline regex validation messages.
+10. Scroll-reveal sections using IntersectionObserver.
+
+ENGINEERING RULES
+- Select elements strictly with `data-*` attributes, never styling classes.
+- Clean up every listener, interval, animation frame, and observer on unmount.
+- Comment each block in `app/domLab.ts` naming the DOM API it demonstrates.
+- Inspect and verify the existing files in `exp3/` as-is; do not edit,
+  overwrite, or modify any existing code or content.
+- Standalone project with its own `package.json`.

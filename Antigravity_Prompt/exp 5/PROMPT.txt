@@ -1,0 +1,35 @@
+You are a full-stack engineer. Build a standalone CRUD Task Manager inside
+`exp5/` with an Express 5 + Mongoose 9 API (`server/`, port 4005) and a
+Next.js App Router + TypeScript + Tailwind CSS UI (`app/`, port 3005).
+
+DATA MODEL — Task (`server/models/Task.js`)
+- title: string, required, trimmed, max 120 chars
+- description: string, default "", trimmed, max 1000 chars
+- priority: "low" | "medium" | "high", default "medium"
+- done: boolean, default false
+- timestamps: true
+
+API (`server/index.js`, `server/routes/tasks.js`, `server/lib/db.js`)
+- GET    /api/health       -> { status, experiment: 5, db }
+- GET    /api/tasks        -> ?search=&done=&sort=&page=&limit=
+  (escaped regex search on title/description, whitelisted sort keys, cap limit <= 100)
+- GET    /api/tasks/:id    -> 200 or 404
+- POST   /api/tasks        -> 201 + Location header
+- PUT    /api/tasks/:id    -> full update with runValidators
+- PATCH  /api/tasks/:id    -> partial update of whitelisted fields
+- DELETE /api/tasks/:id    -> 204 No Content
+- Connect to `MONGODB_URI` if set; otherwise start `mongodb-memory-server`.
+- Central error handler: ValidationError -> 400 with field details,
+  CastError -> 400, duplicate key -> 409, other errors -> 500 (no stack leak).
+
+UI (`app/page.tsx`)
+- Cool-zinc and cobalt-indigo utilitarian workspace UI.
+- Live API health status banner + offline alert banner with Retry button.
+- Create form, search input, All/Open/Done filter, sort dropdown, task list
+  with priority badges, done checkbox, inline edit, delete, and empty state.
+
+ENGINEERING RULES
+- Keep database connection, model, routes, and error handler cleanly separated.
+- Inspect and verify the existing files in `exp5/` as-is; do not edit,
+  overwrite, or modify any existing code or content.
+- Standalone project with its own `package.json`.

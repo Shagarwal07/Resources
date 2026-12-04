@@ -1,0 +1,85 @@
+.exp2 {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.exp2 .nebula-nav {
+  background-color: #071e22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.exp2 .nebula-hero {
+  background: linear-gradient(135deg, #071e22 0%, #0d3b42 52%, #146c78 100%);
+  color: #f8fafc;
+}
+
+.exp2 .nebula-badge-pill {
+  background-color: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.exp2 .nebula-accent-btn {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #071e22;
+  font-weight: 600;
+}
+
+.exp2 .nebula-accent-btn:hover,
+.exp2 .nebula-accent-btn:focus-visible {
+  background-color: #fbbf24;
+  border-color: #fbbf24;
+  color: #071e22;
+}
+
+.exp2 .nebula-mock-panel {
+  background: rgba(7, 30, 34, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+}
+
+.exp2 .nebula-bar-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.exp2 .nebula-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2dd4bf, #fbbf24);
+}
+
+.exp2 .nebula-stats-strip {
+  background-color: #0b292e;
+  color: #f8fafc;
+}
+
+.exp2 .nebula-feature-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.exp2 .nebula-feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(7, 30, 34, 0.08);
+}
+
+.exp2 .nebula-pricing-popular {
+  border: 2px solid #0d9488;
+  box-shadow: 0 12px 30px rgba(13, 148, 136, 0.14);
+}
+
+.exp2 .nebula-cta-band {
+  background: linear-gradient(120deg, #0d3b42 0%, #0f766e 100%);
+  color: #ffffff;
+}
+
+.exp2 .nebula-footer {
+  background-color: #071e22;
+  color: #cbd5e1;
+}

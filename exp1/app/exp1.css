@@ -1,0 +1,128 @@
+.exp1-root {
+  --sky-zenith: #0b132b;
+  --sky-mid: #1c2541;
+  --sky-horizon: #3a506b;
+  --sky-glow: #5bc0be;
+  --sun-core: #fff3b0;
+  --sun-halo: rgba(255, 209, 102, 0.35);
+  --glass-bg: rgba(15, 23, 42, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  position: relative;
+  min-height: 100vh;
+  color: #f8fafc;
+}
+
+.exp1-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--sky-zenith) 0%,
+    var(--sky-mid) 44%,
+    var(--sky-horizon) 78%,
+    var(--sky-glow) 100%
+  );
+}
+
+.exp1-sun {
+  position: absolute;
+  top: clamp(3rem, 9vh, 6rem);
+  right: clamp(2rem, 10vw, 9rem);
+  width: clamp(7rem, 14vw, 11.5rem);
+  height: clamp(7rem, 14vw, 11.5rem);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    var(--sun-core) 0%,
+    rgba(255, 214, 130, 0.65) 42%,
+    var(--sun-halo) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 80px 24px rgba(255, 214, 130, 0.28);
+}
+
+.exp1-haze {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 36vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(91, 192, 190, 0.24) 60%,
+    rgba(241, 245, 249, 0.22) 100%
+  );
+}
+
+.exp1-cloud-layer {
+  position: absolute;
+  inset-inline: -15%;
+  height: 12rem;
+  border-radius: 9999px;
+  filter: blur(28px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.exp1-cloud-1 {
+  top: 22%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255, 255, 255, 0.52), transparent 65%),
+    radial-gradient(ellipse at 70% 55%, rgba(226, 232, 240, 0.42), transparent 60%);
+  animation: exp1-drift-slow 55s linear infinite;
+}
+
+.exp1-cloud-2 {
+  top: 48%;
+  background: radial-gradient(ellipse at 25% 50%, rgba(255, 255, 255, 0.44), transparent 62%),
+    radial-gradient(ellipse at 75% 50%, rgba(186, 230, 253, 0.34), transparent 64%);
+  animation: exp1-drift-mid 40s linear infinite reverse;
+}
+
+.exp1-cloud-3 {
+  bottom: 10%;
+  background: radial-gradient(ellipse at 45% 55%, rgba(255, 255, 255, 0.55), transparent 66%),
+    radial-gradient(ellipse at 85% 45%, rgba(203, 213, 225, 0.4), transparent 60%);
+  animation: exp1-drift-fast 32s linear infinite;
+}
+
+@keyframes exp1-drift-slow {
+  0% { transform: translate3d(-4%, 0, 0); }
+  50% { transform: translate3d(5%, -6px, 0); }
+  100% { transform: translate3d(-4%, 0, 0); }
+}
+
+@keyframes exp1-drift-mid {
+  0% { transform: translate3d(-6%, 0, 0); }
+  50% { transform: translate3d(6%, 8px, 0); }
+  100% { transform: translate3d(-6%, 0, 0); }
+}
+
+@keyframes exp1-drift-fast {
+  0% { transform: translate3d(-3%, 0, 0); }
+  50% { transform: translate3d(4%, -4px, 0); }
+  100% { transform: translate3d(-3%, 0, 0); }
+}
+
+.exp1-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.exp1-hero-title {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp1-cloud-1,
+  .exp1-cloud-2,
+  .exp1-cloud-3 {
+    animation: none !important;
+    transform: none !important;
+  }
+}

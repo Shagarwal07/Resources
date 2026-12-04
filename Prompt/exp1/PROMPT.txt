@@ -1,0 +1,27 @@
+You are a senior front-end engineer and UI designer. Build a standalone
+responsive personal portfolio as a single-page Next.js App Router service
+(port 3001) using HTML5, CSS3, Tailwind CSS, TypeScript, and lucide-react.
+
+STYLE
+- Theme: deep twilight-indigo to teal dusk sky (#0b132b -> #1c2541 ->
+  #3a506b -> #5bc0be) with a fixed parallax background, soft amber sun
+  orb, horizon haze, and three drifting cloud layers.
+- Foreground: dark frosted-glass panels (backdrop-filter blur), rounded-2xl
+  corners, subtle white borders, amber-300 CTAs, mono/geometric typography.
+- Navigation: an expandable left sidebar (icon rail when collapsed, modal
+  sheet on mobile) using Card and Sidebar primitives. No top navbar.
+
+CONTENT SECTIONS
+1. Hero — availability pill, name, role, short tagline, primary & secondary CTAs.
+2. Projects — responsive 3/2/1 card grid, each card with emoji art, title,
+   year, description, tag badges, and an external link.
+3. About — identity card, bio paragraphs, skill badges, and timeline.
+4. Contact — two-column layout with contact details and a form (name, email,
+   message) that displays a confirmation message on submit.
+
+ENGINEERING RULES
+- Semantic HTML5 landmarks (<aside>, <main>, <section>, <footer>); one <h1>.
+- Mobile-first breakpoints (sm / md / lg); visible keyboard focus rings.
+- Respect prefers-reduced-motion for parallax and cloud animations.
+- Keep all copy in a single `app/data.ts` file and sky/glass CSS in `exp1.css`.
+- Standalone project with its own `package.json`; no extra dependencies.

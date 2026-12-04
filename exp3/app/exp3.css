@@ -1,0 +1,103 @@
+.exp3 {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-muted: #efece4;
+  --border: #ddd6c9;
+  --text: #1c1917;
+  --text-muted: #57534e;
+  --accent: #c2593f;
+  --accent-contrast: #ffffff;
+  --sage: #2f7d6d;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.exp3[data-theme="dark"] {
+  --bg: #11161d;
+  --surface: #1a222d;
+  --surface-muted: #232d3b;
+  --border: #2f3b4c;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #e07a5f;
+  --accent-contrast: #0f172a;
+  --sage: #52b788;
+}
+
+.exp3-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.exp3-muted { color: var(--text-muted); }
+
+.exp3-pill {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.exp3-pill.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.exp3-btn {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.exp3-btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.exp3-input {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.exp3-progress-track {
+  background-color: var(--surface-muted);
+  border-radius: 999px;
+  height: 0.75rem;
+  overflow: hidden;
+}
+
+.exp3-progress-fill {
+  background: linear-gradient(90deg, var(--sage), var(--accent));
+  height: 100%;
+  width: 0%;
+}
+
+.exp3-project-card.is-hidden { display: none; }
+
+.exp3-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.exp3-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exp3-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(15, 23, 42, 0.6);
+  padding: 1rem;
+}
+
+.exp3-modal-backdrop[hidden] { display: none; }

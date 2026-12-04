@@ -1,0 +1,26 @@
+Build a standalone four-page marketing website for a fictional design studio,
+"Bluepeak Studio", as a Next.js App Router service (port 3004) using
+TypeScript, Tailwind CSS, and lucide-react.
+
+STYLE
+- Warm alabaster background (#fafaf8), deep forest-pine (#14332b) headers,
+  navigation, and primary buttons, with copper (#c86d44) accents.
+
+PAGES (nested routes)
+- /          Home: hero, three service preview cards, four-step process, CTA.
+- /about     About: studio story, four values, four team members.
+- /services  Services: six service cards with "from" pricing & package tiers.
+- /contact   Contact: direct details, FAQ, and full validated contact form.
+
+SHARED SHELL (`app/layout.tsx`)
+- Sticky `SiteNav` with Home / About / Services / Contact links, `usePathname`
+  active-link highlighting, and a hamburger menu below md.
+- Footer containing a compact `NewsletterForm`.
+
+FORMS & VALIDATION
+- Contact fields: name, email, phone (optional), subject (select), message.
+- Put pure validation helpers (`validateEmail`, `validateContact`, `hasErrors`)
+  in `app/_lib/validation.ts` and reuse `validateEmail` in NewsletterForm.
+- Validate on submit: show one error per field with `role="alert"`, link
+  inputs via `aria-describedby`, and focus the first invalid field.
+- Client-side validation only — no backend calls in this experiment.

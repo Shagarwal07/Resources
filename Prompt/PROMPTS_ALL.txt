@@ -1,0 +1,157 @@
+========================================================================
+EXPERIMENT 1 : Responsive Personal Portfolio Website (exp1/, Port 3001)
+========================================================================
+You are a senior front-end engineer and UI designer. Build a standalone
+responsive personal portfolio as a single-page Next.js App Router service
+(port 3001) using HTML5, CSS3, Tailwind CSS, TypeScript, and lucide-react.
+
+STYLE
+- Theme: deep twilight-indigo to teal dusk sky (#0b132b -> #1c2541 ->
+  #3a506b -> #5bc0be) with a fixed parallax background, soft amber sun
+  orb, horizon haze, and three drifting cloud layers.
+- Foreground: dark frosted-glass panels (backdrop-filter blur), rounded-2xl
+  corners, subtle white borders, amber-300 CTAs, mono/geometric typography.
+- Navigation: an expandable left sidebar (icon rail when collapsed, modal
+  sheet on mobile) using Card and Sidebar primitives. No top navbar.
+
+CONTENT SECTIONS
+1. Hero — availability pill, name, role, short tagline, primary & secondary CTAs.
+2. Projects — responsive 3/2/1 card grid, each card with emoji art, title,
+   year, description, tag badges, and an external link.
+3. About — identity card, bio paragraphs, skill badges, and timeline.
+4. Contact — two-column layout with contact details and a form (name, email,
+   message) that displays a confirmation message on submit.
+
+ENGINEERING RULES
+- Semantic HTML5 landmarks (<aside>, <main>, <section>, <footer>); one <h1>.
+- Mobile-first breakpoints (sm / md / lg); visible keyboard focus rings.
+- Respect prefers-reduced-motion for parallax and cloud animations.
+- Keep all copy in a single `app/data.ts` file and sky/glass CSS in `exp1.css`.
+- Standalone project with its own `package.json`; no extra dependencies.
+
+
+========================================================================
+EXPERIMENT 2 : Responsive Startup Landing Page (exp2/, Port 3002)
+========================================================================
+Act as a product designer and Bootstrap 5 specialist. Build a standalone
+Next.js App Router service (port 3002) for a fictional B2B analytics startup
+called "Nebula" using Bootstrap 5.3 CSS + JS and scoped custom CSS3.
+
+STRUCTURE (in this exact order)
+1. Sticky dark navbar — brand ("Nebula"), links to Features / Pricing /
+   Testimonials, primary amber "Start free" button, collapses below lg.
+2. Hero — deep emerald-obsidian to teal gradient (#071e22 -> #0d3b42 ->
+   #146c78), headline, sub-headline, two CTAs, and a mock dashboard visual
+   built from simple divs (no external images).
+3. Stats strip — four headline metrics.
+4. Features — six cards in a 3/2/1 responsive grid (col-12 col-md-6
+   col-lg-4), each with an emoji icon, title, and two-line description.
+5. Pricing — three tiers, middle tier highlighted with a "Popular" badge.
+6. Testimonials — Bootstrap carousel with three customer quotes.
+7. Final CTA band and a four-column footer.
+
+RULES
+- Use Bootstrap 5 classes for layout and components; scope all custom CSS
+  under a `.exp2` wrapper in `app/exp2.css` (do not mix Tailwind here).
+- Load `bootstrap/dist/js/bootstrap.bundle.min.js` dynamically on the client
+  inside `useEffect` so it never executes during SSR.
+- Accessible: aria-labels on the navbar toggler and carousel controls.
+- Standalone project with its own `package.json` and realistic copy.
+
+
+========================================================================
+EXPERIMENT 3 : Interactive DOM Lab (exp3/, Port 3003)
+========================================================================
+You are a JavaScript instructor. Build a standalone Next.js App Router service
+(port 3003) for an "Interactive DOM Lab" page where every widget behaviour
+is implemented with plain JavaScript inside a `useEffect` mounting layer —
+no React state for any widget, no external UI libraries.
+
+STYLE
+- Light theme: warm paper-stone (#f7f5f0) with white cards, terracotta
+  (#c2593f) and sage (#2f7d6d) accents.
+- Dark theme: slate-charcoal (#11161d) toggled solely via `data-theme` on
+  the `.exp3` wrapper using CSS custom properties in `app/exp3.css`.
+
+WIDGETS
+1. Live clock + time-based greeting (setInterval -> textContent).
+2. Light/dark theme toggle (setAttribute on `.exp3` -> CSS variables).
+3. Project filter (event delegation -> classList toggling).
+4. Live search filtering project cards on input.
+5. Click counter (+1 and reset).
+6. Progress bar animated smoothly with requestAnimationFrame.
+7. Accessible modal (delegated triggers, Escape/backdrop close, focus return).
+8. Accordion toggling `aria-expanded` and `hidden`.
+9. Newsletter form with inline regex validation messages.
+10. Scroll-reveal sections using IntersectionObserver.
+
+RULES
+- Select elements strictly with `data-*` attributes, never styling classes.
+- Clean up every listener, interval, animation frame, and observer on unmount.
+- Comment each block in `app/domLab.ts` naming the DOM API it demonstrates.
+- Standalone project with its own `package.json`.
+
+
+========================================================================
+EXPERIMENT 4 : Multi-Page Studio Website (exp4/, Port 3004)
+========================================================================
+Build a standalone four-page marketing website for a fictional design studio,
+"Bluepeak Studio", as a Next.js App Router service (port 3004) using
+TypeScript, Tailwind CSS, and lucide-react.
+
+STYLE
+- Warm alabaster background (#fafaf8), deep forest-pine (#14332b) headers,
+  navigation, and primary buttons, with copper (#c86d44) accents.
+
+PAGES (nested routes)
+- /          Home: hero, three service preview cards, four-step process, CTA.
+- /about     About: studio story, four values, four team members.
+- /services  Services: six service cards with "from" pricing & package tiers.
+- /contact   Contact: direct details, FAQ, and full validated contact form.
+
+SHARED SHELL (`app/layout.tsx`)
+- Sticky `SiteNav` with Home / About / Services / Contact links, `usePathname`
+  active-link highlighting, and a hamburger menu below md.
+- Footer containing a compact `NewsletterForm`.
+
+FORMS & VALIDATION
+- Contact fields: name, email, phone (optional), subject (select), message.
+- Put pure validation helpers (`validateEmail`, `validateContact`, `hasErrors`)
+  in `app/_lib/validation.ts` and reuse `validateEmail` in NewsletterForm.
+- Validate on submit: show one error per field with `role="alert"`, link
+  inputs via `aria-describedby`, and focus the first invalid field.
+- Client-side validation only — no backend calls in this experiment.
+
+
+========================================================================
+EXPERIMENT 5 : CRUD Task Manager (exp5/, UI 3005 + API 4005)
+========================================================================
+You are a full-stack engineer. Build a standalone CRUD Task Manager inside
+`exp5/` with an Express 5 + Mongoose 9 API (`server/`, port 4005) and a
+Next.js App Router + TypeScript + Tailwind CSS UI (`app/`, port 3005).
+
+DATA MODEL — Task (`server/models/Task.js`)
+- title: string, required, trimmed, max 120 chars
+- description: string, default "", trimmed, max 1000 chars
+- priority: "low" | "medium" | "high", default "medium"
+- done: boolean, default false
+- timestamps: true
+
+API (`server/index.js`, `server/routes/tasks.js`, `server/lib/db.js`)
+- GET    /api/health       -> { status, experiment: 5, db }
+- GET    /api/tasks        -> ?search=&done=&sort=&page=&limit=
+  (escaped regex search on title/description, whitelisted sort keys, cap limit <= 100)
+- GET    /api/tasks/:id    -> 200 or 404
+- POST   /api/tasks        -> 201 + Location header
+- PUT    /api/tasks/:id    -> full update with runValidators
+- PATCH  /api/tasks/:id    -> partial update of whitelisted fields
+- DELETE /api/tasks/:id    -> 204 No Content
+- Connect to `MONGODB_URI` if set; otherwise start `mongodb-memory-server`.
+- Central error handler: ValidationError -> 400 with field details,
+  CastError -> 400, duplicate key -> 409, other errors -> 500 (no stack leak).
+
+UI (`app/page.tsx`)
+- Cool-zinc and cobalt-indigo utilitarian workspace UI.
+- Live API health status banner + offline alert banner with Retry button.
+- Create form, search input, All/Open/Done filter, sort dropdown, task list
+  with priority badges, done checkbox, inline edit, delete, and empty state.
