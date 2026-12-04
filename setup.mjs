@@ -37,10 +37,11 @@ for (const exp of targets) {
   });
 
   console.log(`[ready] ${exp} is set up.`);
+  console.log(`Next -> cd ${exp}`);
   if (exp === "exp5") {
-    console.log(`Run API: cd ${exp} && npm run server`);
-    console.log(`Run UI : cd ${exp} && npm run dev`);
+    console.log(`  Terminal 1 (API): npm run server`);
+    console.log(`  Terminal 2 (UI) : npm run dev`);
   } else {
-    console.log(`Run    : cd ${exp} && npm run dev`);
+    console.log(`  npm run dev`);
   }
 }
