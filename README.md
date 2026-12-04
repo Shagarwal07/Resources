@@ -5,8 +5,8 @@ Simple standalone setup for Experiments 1–5.
 ## 1. Clone & Set Up One Experiment
 
 ```bash
-git clone <your-repo-url>
-cd WEB_DEV
+git clone https://github.com/Shagarwal07/Resources.git
+cd Resources
 node setup.mjs --exp1
 ```
 
@@ -24,4 +24,4 @@ Replace `--exp1` with `--exp2`, `--exp3`, `--exp4`, `--exp5`, or `--all`.
 
 ## 3. Prompts
 - Lab-record prompts: `Prompt/exp1`–`Prompt/exp5` and `Prompt/PROMPTS_ALL.txt`
-- Antigravity chat prompts (explicitly keep existing files untouched): `Prompt/Antigravity_Prompt/exp 1`–`exp 5`
+- Antigravity chat prompts (explicitly keep existing files untouched): `Antigravity_Prompt/exp 1`–`exp 5`
