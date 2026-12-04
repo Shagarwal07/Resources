@@ -33,11 +33,14 @@ def main() -> None:
         print("Creating virtual environment (.venv)...")
         subprocess.run([sys.executable, "-m", "venv", str(VENV_DIR)], check=True)
 
-    print("Installing ML dependencies from requirements.txt...")
-    subprocess.run(
-        [str(venv_py), "-m", "pip", "install", "-q", "-r", str(ROOT / "requirements.txt")],
-        check=True,
-    )
+    marker = VENV_DIR / ".installed"
+    if not marker.exists() or "--reinstall" in sys.argv:
+        print("Installing ML dependencies from requirements.txt...")
+        subprocess.run(
+            [str(venv_py), "-m", "pip", "install", "-r", str(ROOT / "requirements.txt")],
+            check=True,
+        )
+        marker.write_text("ok", encoding="utf-8")
 
     (ROOT / "outputs").mkdir(exist_ok=True)
     cmd = [str(venv_py), str(ROOT / "run_all.py")]
