@@ -54,6 +54,7 @@ python run_all.py 1
 ## 5. Files
 - `setup.py` — Automated `.venv` + dependency install + experiment runner
 - `clean.py` — Optional single-experiment trimmer
+- `finalize.py` — Removes `setup.py`, `clean.py`, PDFs, and itself once setup is complete (keeps all 10 `experiments/`, `outputs/`, `theory_write/`, `run_all.py`)
 - `theory_write/` — Individual exam-ready theory writeups (`exp01/`–`exp10/` `THEORY.md`)
 - `run_all.py` — Runs one (`python run_all.py 5`) or all 10 experiments
 - `Shubham_Agrawal_23BCON0370_ML_Lab_File.pdf` — Lab record PDF
