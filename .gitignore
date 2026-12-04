@@ -1,0 +1,23 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+application-secret.properties
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Local-only large guide
+ML_LAB_MASTER_COMPLETE_GUIDE.md
