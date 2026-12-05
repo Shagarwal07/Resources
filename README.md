@@ -9,34 +9,38 @@ git clone -b feature/ml-lab --single-branch https://github.com/Shagarwal07/Resou
 cd Resources
 ```
 
-## 2. Clean *(Optional — destructive)*
+## 2. Setup All Experiments
+
+Creates `.venv`, installs `requirements.txt`, and verifies all 10 experiments (generating plots/images in `outputs/`):
+
+```bash
+python setup.py --all
+```
+
+*(Optional)* To set up only one experiment use `python setup.py --exp1` (`--exp1`..`--exp10`).
 
 > [!WARNING]
-> **Skip this step if you want to keep all 10 experiments.**
-> Running `python clean.py --exp1` permanently deletes all other scripts in `experiments/` and other images in `outputs/`, leaving **only** Experiment 01.
+> **Optional — destructive (`clean.py`):** Skip this if you want to keep all 10 experiments. Running `python clean.py --exp1` permanently deletes all other scripts in `experiments/`, other `outputs/`, and other `theory_write/` folders, leaving **only** Experiment 01.
+
+## 3. Finalize Before Exam
+
+Once setup is complete, remove helper scripts (`setup.py`, `clean.py`), PDFs, and `finalize.py` itself:
 
 ```bash
-python clean.py --exp1
+python finalize.py
 ```
 
-## 3. Setup & Run Automatically
+## 4. Run Your Assigned Experiment (Exam Day)
 
-Creates `.venv`, installs `requirements.txt`, and executes the selected experiment so its plot/image is saved inside `outputs/`:
+1. Run your assigned experiment (e.g. Experiment 2):
+   ```powershell
+   .venv\Scripts\python.exe run_all.py 2
+   ```
+   *(For Exp 10 webcam mode: `.venv\Scripts\python.exe experiments\exp10_face_detection.py --webcam`.)*
+2. Use `theory_write/exp02/THEORY.md` for your written exam sheet.
+3. **Delete `theory_write/` before review in front of the examiner** (PowerShell: `Remove-Item -Recurse -Force theory_write`).
 
-```bash
-python setup.py --exp1
-```
-
-Replace `--exp1` with `--exp2` .. `--exp10`, or `--all` (`setup.py` only).
-
-Or run manually inside an active Python environment:
-
-```bash
-pip install -r requirements.txt
-python run_all.py 1
-```
-
-## 4. Experiments & Outputs
+## 5. Experiments & Outputs
 
 | Exp | Script (`experiments/`) | Output Image (`outputs/`) |
 | --- | --- | --- |
@@ -51,10 +55,25 @@ python run_all.py 1
 | 09 | `exp09_locally_weighted_regression.py` | `exp09_lwr.png` |
 | 10 | `exp10_face_detection.py` | `exp10_input.png`, `exp10_detected.png` |
 
-## 5. Files
+## 6. Files
 - `setup.py` — Automated `.venv` + dependency install + experiment runner
 - `clean.py` — Optional single-experiment trimmer
 - `finalize.py` — Removes `setup.py`, `clean.py`, PDFs, and itself once setup is complete (keeps all 10 `experiments/`, `outputs/`, `theory_write/`, `run_all.py`)
 - `theory_write/` — Individual exam-ready theory writeups (`exp01/`–`exp10/` `THEORY.md`)
 - `run_all.py` — Runs one (`python run_all.py 5`) or all 10 experiments
 - `Shubham_Agrawal_23BCON0370_ML_Lab_File.pdf` — Lab record PDF
+
+<details>
+<summary>Fallback: Activate <code>.venv</code> and run by filename (or with global Python)</summary>
+
+1. Activate `.venv`:
+```powershell
+.venv\Scripts\activate
+```
+
+2. Run by filename (or with global Python after `pip install -r requirements.txt`):
+```bash
+python experiments/exp02_linear_logistic_regression.py
+```
+
+</details>
