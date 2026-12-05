@@ -4,10 +4,15 @@ Ready-to-run Python implementations for ML Lab Experiments 01–10 with automate
 
 ## 1. Clone
 
+Run from your Desktop or workspace parent (do **not** create an empty folder first—`git clone` creates `ML-LAB/` for you):
+
 ```bash
-git clone -b feature/ml-lab --single-branch https://github.com/Shagarwal07/Resources.git
-cd Resources
+git clone -b feature/ml-lab --single-branch https://github.com/Shagarwal07/Resources.git ML-LAB
+cd ML-LAB
 ```
+
+> [!NOTE]
+> If you already created an empty folder and opened it in VS Code, add a trailing `.` (`git clone -b feature/ml-lab --single-branch https://github.com/Shagarwal07/Resources.git .`) so it does not nest inside `Resources/`. Always open the cloned root folder directly in VS Code.
 
 ## 2. Setup All Experiments
 
